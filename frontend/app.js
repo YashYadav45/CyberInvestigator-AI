@@ -6,7 +6,7 @@
 // Core Selectors & Utilities
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
-const esc = (str) => String(str ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>';: '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const esc = (str) => String(str ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // Storage Keys & API Configuration
 const STORAGE_KEY = 'cyberinvestigator_workspace_state';

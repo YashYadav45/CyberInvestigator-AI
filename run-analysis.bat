@@ -20,3 +20,7 @@ python --version
 
 echo [INFO] Starting FastAPI Analysis Engine at http://localhost:8000 ...
 python -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+if %ERRORLEVEL% NEQ 0 (
+    echo [ERROR] Analysis Engine stopped unexpectedly with error code %ERRORLEVEL%.
+)
+pause

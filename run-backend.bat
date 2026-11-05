@@ -39,3 +39,9 @@ if not exist "target\cyberinvestigator-backend-1.0.0.jar" (
 
 echo [INFO] Launching CyberInvestigator Backend on port 8080...
 "%JAVA_CMD%" -jar target\cyberinvestigator-backend-1.0.0.jar
+if %ERRORLEVEL% NEQ 0 (
+    echo.
+    echo [WARNING] Spring Boot Backend exited with code %ERRORLEVEL%.
+    echo If port 8080 is in use, you can run with: java -jar target\cyberinvestigator-backend-1.0.0.jar --server.port=8081
+)
+pause
