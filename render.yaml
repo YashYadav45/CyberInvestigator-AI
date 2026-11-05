@@ -1,0 +1,74 @@
+# CyberInvestigator AI — Render Blueprint Deployment Specification
+services:
+  # Python Analysis Engine Service
+  - type: web
+    name: cyberinvestigator-analysis
+    runtime: docker
+    dockerfilePath: Dockerfile.analysis
+    dockerContext: .
+    plan: starter
+    region: oregon
+    envVars:
+      - key: PORT
+        value: 8000
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+    healthCheckPath: /health
+
+  # Java 27 / Spring Boot Backend Service
+  - type: web
+    name: cyberinvestigator-backend
+    runtime: docker
+    dockerfilePath: Dockerfile.backend
+    dockerContext: .
+    plan: starter
+    region: oregon
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: DATABASE_URL
+        fromDatabase:
+          name: cyberinvestigator-db
+          property: connectionString
+      - key: ANALYSIS_ENGINE_URL
+        fromService:
+          type: web
+          name: cyberinvestigator-analysis
+          property: host
+          path: /api/v1
+      - key: STORAGE_TYPE
+        value: r2
+      - key: R2_ACCOUNT_ID
+        sync: false
+      - key: R2_ACCESS_KEY_ID
+        sync: false
+      - key: R2_SECRET_ACCESS_KEY
+        sync: false
+      - key: R2_BUCKET_NAME
+        value: cyberinvestigator-evidence
+      - key: R2_ENDPOINT
+        sync: false
+    healthCheckPath: /actuator/health
+
+  # Frontend Web Service
+  - type: web
+    name: cyberinvestigator-frontend
+    runtime: docker
+    dockerfilePath: Dockerfile.frontend
+    dockerContext: .
+    plan: free
+    region: oregon
+    envVars:
+      - key: PORT
+        value: 80
+    healthCheckPath: /
+
+# Managed PostgreSQL Database (Neon / Render Postgres)
+databases:
+  - name: cyberinvestigator-db
+    databaseName: cyberinvestigator
+    user: postgres
+    region: oregon
+    plan: starter

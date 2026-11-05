@@ -1,0 +1,27 @@
+spring:
+  datasource:
+    url: ${DATABASE_URL:${POSTGRESQL_URL:jdbc:postgresql://localhost:5432/cyberinvestigator}}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      idle-timeout: 30000
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+app:
+  analysis-engine:
+    base-url: ${ANALYSIS_ENGINE_URL:http://analysis-engine:8000/api/v1}
+  storage:
+    type: r2

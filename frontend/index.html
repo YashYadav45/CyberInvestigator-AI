@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111315">
+  <title>CyberInvestigator AI — Digital Forensics &amp; Threat Intelligence Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="layout">
+
+  <!-- SIDEBAR NAVIGATION -->
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" data-view="overview">
+      <span class="brand-icon">⌁</span>
+      <span class="brand-text">
+        <b>CyberInvestigator</b>
+        <small>AI FORENSICS SUITE</small>
+      </span>
+    </a>
+
+    <p class="nav-label">WORKSPACE</p>
+    <nav>
+      <button class="nav active" data-view="overview">
+        <span class="nav-icon">▦</span>
+        <span>Overview</span>
+      </button>
+      <button class="nav" data-view="cases">
+        <span class="nav-icon">▤</span>
+        <span>Investigations</span>
+        <i class="badge-count" id="caseCountBadge">3</i>
+      </button>
+      <button class="nav" data-view="evidence">
+        <span class="nav-icon">◫</span>
+        <span>Evidence Vault</span>
+        <i class="badge-count" id="evidenceCountBadge">2</i>
+      </button>
+
+      <p class="nav-label">FORENSIC ANALYSIS</p>
+      <button class="nav" data-view="email">
+        <span class="nav-icon">✉</span>
+        <span>Email Analysis</span>
+      </button>
+      <button class="nav" data-view="url">
+        <span class="nav-icon">↗</span>
+        <span>URL Investigation</span>
+      </button>
+      <button class="nav" data-view="logs">
+        <span class="nav-icon">⌘</span>
+        <span>Log Forensics</span>
+      </button>
+      <button class="nav" data-view="timeline">
+        <span class="nav-icon">◷</span>
+        <span>Incident Timeline</span>
+      </button>
+      <button class="nav" data-view="correlations">
+        <span class="nav-icon">⛓</span>
+        <span>Correlations</span>
+        <i class="badge-pulse"></i>
+      </button>
+
+      <p class="nav-label">INTELLIGENCE &amp; OUTPUT</p>
+      <button class="nav" data-view="assistant">
+        <span class="nav-icon">✳</span>
+        <span>AI Assistant</span>
+      </button>
+      <button class="nav" data-view="reports">
+        <span class="nav-icon">▧</span>
+        <span>Case Reports</span>
+      </button>
+      <button class="nav" data-view="settings">
+        <span class="nav-icon">⚙</span>
+        <span>Settings</span>
+      </button>
+    </nav>
+
+    <div class="side-bottom">
+      <div class="vault-meter">
+        <div class="meter-head">
+          <span>Evidence Vault Storage</span>
+          <b id="storagePctText">0%</b>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="storageProgressBar"></div>
+        </div>
+        <small id="storageDetailText">Local &amp; R2 Hybrid</small>
+      </div>
+      <div class="user-card">
+        <span class="avatar">CI</span>
+        <div class="user-info">
+          <b>Forensic Specialist</b>
+          <small id="connectionBadge">● Local Mode</small>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN VIEW CONTAINER -->
+  <main>
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="menuBtn" class="menu-btn" title="Toggle Navigation">☰</button>
+        <div class="breadcrumb">
+          <span>Platform</span>
+          <b>/</b>
+          <strong id="crumbTitle">Overview</strong>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="system-status-indicator" id="systemStatusPill">
+          <i class="status-dot"></i>
+          <span id="backendStatusLabel">Backend Online</span>
+        </div>
+        <button id="quickNewCaseBtn" class="primary-btn sm">＋ New Case</button>
+        <button id="helpBtn" class="icon-btn" title="System Help">?</button>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- 1. OVERVIEW DASHBOARD -->
+      <section class="view active" id="overview">
+        <div class="heading">
+          <div>
+            <label class="eyebrow">ENTERPRISE INCIDENT RESPONSE</label>
+            <h1>Forensics &amp; Threat Intelligence Overview</h1>
+            <p>Unified digital forensics workspace correlating email lures, telemetry logs, and malicious indicators.</p>
+          </div>
+          <div class="heading-actions">
+            <button class="secondary-btn" id="ovScanUrlBtn">↗ Quick Scan URL</button>
+            <button class="primary-btn" id="ovNewCaseBtn">＋ Create Investigation</button>
+          </div>
+        </div>
+
+        <!-- HERO BANNER -->
+        <div class="hero-banner">
+          <div class="hero-content">
+            <label class="eyebrow-accent">◇ &nbsp; EVIDENCE-FIRST INVESTIGATION</label>
+            <h2>Preserve the integrity.<br><em>Connect the forensic story.</em></h2>
+            <p>Correlate disparate digital artifacts—from RFC 822 email headers and raw server access logs to evasive phishing URLs—with explainable, audited forensic analysis.</p>
+            <div class="hero-buttons">
+              <button class="accent-btn" data-goto="cases">Browse Active Investigations →</button>
+              <button class="ghost-btn" data-goto="assistant">Ask AI Assistant ✳</button>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="telemetry-radar">
+              <span>SHA-256</span>
+              <span>EML</span>
+              <span>SYSLOG</span>
+              <span>URL</span>
+              <div class="radar-core">⌁</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STATS CARDS -->
+        <div class="stats-grid">
+          <article class="stat-card">
+            <small>TOTAL INVESTIGATIONS</small>
+            <strong id="statTotalCases">03</strong>
+            <span>Active workspace cases</span>
+          </article>
+          <article class="stat-card">
+            <small>ACTIVE CASES</small>
+            <strong id="statActiveCases">02</strong>
+            <span>Requiring specialist action</span>
+          </article>
+          <article class="stat-card">
+            <small>EVIDENCE ARTIFACTS</small>
+            <strong id="statEvidenceCount">00</strong>
+            <span>Cryptographically sealed</span>
+          </article>
+          <article class="stat-card">
+            <small>CRITICAL FINDINGS</small>
+            <strong id="statCriticalFindings">04</strong>
+            <span>Verified threat indicators</span>
+          </article>
+        </div>
+
+        <!-- DASHBOARD CHARTS & RECENT CASES -->
+        <div class="grid-2col">
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Forensic Activity &amp; Ingestion Trends</h3>
+                <p>30-Day incident volume and evidence acquisition</p>
+              </div>
+              <span class="tag-pill">LIVE TELEMETRY</span>
+            </div>
+            <div class="chart-wrapper">
+              <svg id="activityChart" class="activity-svg" viewBox="0 0 600 160" preserveAspectRatio="none">
+                <!-- SVG Chart injected dynamically by app.js -->
+              </svg>
+              <div class="chart-legend">
+                <span><i class="legend-dot dot-primary"></i> Evidence Intake</span>
+                <span><i class="legend-dot dot-danger"></i> High/Critical Findings</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Forensic Audit Stream</h3>
+                <p>Immutable log of workspace investigator actions</p>
+              </div>
+              <button class="link-btn" data-goto="settings">Audit Log →</button>
+            </div>
+            <div class="activity-stream" id="activityStream">
+              <!-- Rendered dynamically -->
+            </div>
+          </section>
+        </div>
+
+        <!-- RECENT CASES TABLE -->
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>Recent Investigations</h3>
+              <p>Active forensic dockets currently being analyzed</p>
+            </div>
+            <button class="link-btn" data-goto="cases">View All Cases →</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>CASE ID</th>
+                  <th>INVESTIGATION TITLE</th>
+                  <th>CATEGORY</th>
+                  <th>PRIORITY</th>
+                  <th>STATUS</th>
+                  <th>LAST UPDATED</th>
+                  <th>ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="recentCasesTbody">
+                <!-- Injected via app.js -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- 2. INVESTIGATION MANAGEMENT -->
+      <section class="view" id="cases">
+        <div class="heading">
+          <div>
+            <label class="eyebrow">CASE MANAGEMENT &amp; RBAC</label>
+            <h1>Investigation Management</h1>
+            <p>Maintain case dockets, track assigned investigators, and oversee forensic chain-of-custody.</p>
+          </div>
+          <button class="primary-btn" id="casesNewCaseBtn">＋ New Investigation</button>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input type="text" id="caseSearchInput" placeholder="Search case ID, title, or scope description…">
+          </div>
+          <select id="caseStatusFilter">
+            <option value="">All Statuses</option>
+            <option value="Open">Open</option>
+            <option value="Under investigation">Under investigation</option>
+            <option value="Evidence review">Evidence review</option>
+            <option value="Resolved">Resolved</option>
+          </select>
+          <select id="casePriorityFilter">
+            <option value="">All Priorities</option>
+            <option value="Critical">Critical</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+
+        <div class="case-grid" id="caseGrid">
+          <!-- Populated by app.js -->
+        </div>
+      </section>
+
+      <!-- 3. EVIDENCE VAULT -->
+      <section class="view" id="evidence">
+        <div class="heading">
+          <div>
+            <label class="eyebrow">CRYPTOGRAPHIC CHAIN OF CUSTODY</label>
+            <h1>Evidence Vault</h1>
+            <p>Secure artifact repository with automated client and server-side SHA-256 cryptographic verification.</p>
+          </div>
+          <button class="primary-btn" id="vaultUploadBtn">＋ Upload Evidence</button>
+        </div>
+
+        <!-- DRAG AND DROP ZONE -->
+        <div class="drop-zone" id="evidenceDropZone">
+          <div class="drop-icon">◫</div>
+          <h3>Drag &amp; Drop Digital Evidence Artifacts</h3>
+          <p>Supports raw email (<code>.eml</code>), application logs (<code>.log</code>, <code>.txt</code>), structured datasets (<code>.csv</code>, <code>.json</code>), and forensic reports (<code>.pdf</code>).</p>
+          <div class="drop-actions">
+            <button class="secondary-btn" id="dropBrowseBtn">Browse Local Files</button>
+            <span class="drop-note">Max 50MB per artifact &bull; SHA-256 hashed immediately upon intake</span>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input type="text" id="evidenceSearchInput" placeholder="Search artifact name, SHA-256 hash, or case ID…">
+          </div>
+          <select id="evidenceTypeFilter">
+            <option value="">All Artifact Types</option>
+            <option value="Email">Email (.eml)</option>
+            <option value="Log">Logs &amp; Datasets (.log, .csv, .json)</option>
+            <option value="Document">Documents (.pdf, .docx)</option>
+            <option value="Other">Other</option>
+          </select>
+          <select id="evidenceCaseFilter">
+            <option value="">All Associated Cases</option>
+          </select>
+        </div>
+
+        <div class="panel table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>EVIDENCE ID</th>
+                <th>FILE NAME</th>
+                <th>CASE REF</th>
+                <th>TYPE</th>
+                <th>SIZE</th>
+                <th>SHA-256 HASH</th>
+                <th>INTEGRITY</th>
+                <th>ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody id="evidenceTbody">
+              <!-- Populated by app.js -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. EMAIL INVESTIGATION -->
+      <section class="view" id="email">
+        <div class="heading">
+          <div>
+            <label class="eyebrow">PHISHGUARD FORENSIC ENGINE</label>
+            <h1>Email Header &amp; Lure Investigation</h1>
+            <p>Deep RFC 822 MIME parser: inspect routing hops, SPF/DKIM/DMARC authentication, and extract disguised links safely.</p>
+          </div>
+          <span class="tag-pill">PYTHON 3.14 / FASTAPI ENGINE</span>
+        </div>
+
+        <div class="grid-2col-analysis">
+          <section class="panel">
+            <div class="panel-header">
+              <h3>Ingest Email Artifact</h3>
+              <button class="link-btn" id="loadSampleEmailBtn">Load Phishing Sample</button>
+            </div>
+            <p>Paste raw RFC 822 email text or drop a saved <code>.eml</code> file.</p>
+            <div class="file-mini-drop" id="emailDropArea">
+              <span>Drop <code>.eml</code> file here or paste headers below</span>
+            </div>
+            <label class="form-label" for="emailRawInput">Raw Email Headers / Message Body</label>
+            <textarea id="emailRawInput" rows="14" class="code-editor" placeholder="From: Security Desk &lt;alert@secure-update.com&gt;&#10;Reply-To: phisher@external-drop.com&#10;To: employee@organization.com&#10;Subject: Urgent: Verify Account Credentials Immediately&#10;Authentication-Results: spf=fail; dkim=fail; dmarc=fail&#10;&#10;Please verify your login immediately: http://192.168.1.55/login"></textarea>
+            
+            <div class="form-row" style="margin-top:12px;">
+              <select id="emailCaseSelect">
+                <option value="">Associate with Case (Optional)</option>
+              </select>
+              <button class="primary-btn" id="analyzeEmailBtn">Analyze Headers &amp; Lure</button>
+            </div>
+          </section>
+
+          <section class="panel" id="emailResultsPanel">
+            <div class="empty-state">
+              <div class="empty-icon">✉</div>
+              <h3>Awaiting Email Input</h3>
+              <p>Paste headers or upload an <code>.eml</code> file and click "Analyze" to extract sender alignment, authentication records, and threat indicators.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- 5. URL INVESTIGATION -->
+      <section class="view" id="url">
+        <div class="heading">
+          <div>
+            <label class="eyebrow">SAFE INDICATOR DECONSTRUCTION</label>
+            <h1>URL &amp; Domain Investigation</h1>
+            <p>Inspect suspicious links, host entropy, and brand homoglyphs safely without making live client requests.</p>
+          </div>
+          <span class="tag-pill">ZERO-TOUCH INSPECTION</span>
+        </div>
+
+        <div class="url-analysis-container">
+          <section class="panel">
+            <h3>Inspect Target Indicator</h3>
+            <p>Enter any suspicious web link, login lure, or hostname to analyze its structure, entropy, and threat indicators.</p>
+            <div class="url-input-bar">
+              <input type="text" id="urlTargetInput" class="text-input" placeholder="https://login.microsoftonline.com.secure-verify.xyz/auth?user=victim">
+              <button class="primary-btn" id="analyzeUrlBtn">Safe Inspection ↗</button>
+            </div>
+            <div class="quick-samples">
+              <small>Try samples:</small>
+              <button class="pill-sample" data-url="http://admin:pass@192.0.2.10/paypal/login.php">IP + Creds URL</button>
+              <button class="pill-sample" data-url="https://xn--app-9o0a.com/account/verify">Punycode Homoglyph</button>
+              <button class="pill-sample" data-url="https://secure-banking-portal.top/login?token=abc">High-Abuse TLD</button>
+            </div>
+          </section>
+
+          <section class="panel" id="urlResultsPanel">
+            <div class="empty-state">
+              <div class="empty-icon">↗</div>
+              <h3>Awaiting Target Indicator</h3>
+              <p>Enter a destination URL above to perform lexical parsing, Shannon entropy calculation, and threat pattern evaluation.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- 6. LOG FORENSICS -->
+      <section class="view" id="logs">
+        <div class="heading">
+          <div>
+            <label class="eyebrow">TELEMETRY ANOMALY DETECTION</label>
+            <h1>Log Forensics &amp; Event Parsing</h1>
+            <p>Multi-format parser for CSV, JSON, Syslog, and web access logs with automated brute-force and attack pattern detection.</p>
+          </div>
+          <span class="tag-pill">HEURISTIC CORRELATION</span>
+        </div>
+
+        <div class="grid-2col-analysis">
+          <section class="panel">
+            <div class="panel-header">
+              <h3>Ingest Telemetry Log</h3>
+              <button class="link-btn" id="loadSampleLogBtn">Load Brute-Force Sample</button>
+            </div>
+            <p>Paste log lines or drop an authentication log file.</p>
+            <div class="file-mini-drop" id="logDropArea">
+              <span>Drop <code>.log</code>, <code>.csv</code>, or <code>.json</code> file</span>
+            </div>
+            <label class="form-label" for="logRawInput">Raw Log Data</label>
+            <textarea id="logRawInput" rows="14" class="code-editor" placeholder="2026-11-03T10:14:01Z ip=198.51.100.24 user=analyst status=failed message=&quot;authentication failure&quot;&#10;2026-11-03T10:14:03Z ip=198.51.100.24 user=analyst status=failed message=&quot;authentication failure&quot;&#10;2026-11-03T10:14:05Z ip=198.51.100.24 user=analyst status=failed message=&quot;authentication failure&quot;&#10;2026-11-03T10:14:08Z ip=198.51.100.24 user=analyst status=failed message=&quot;authentication failure&quot;"></textarea>
+            
+            <div class="form-row" style="margin-top:12px;">
+              <select id="logFormatSelect">
+                <option value="auto">Auto-Detect Format</option>
+                <option value="csv">CSV (Comma Separated)</option>
+                <option value="json">JSON Array</option>
+                <option value="syslog">Syslog / Auth.log</option>
+              </select>
+              <button class="primary-btn" id="analyzeLogBtn">Parse &amp; Detect Anomalies</button>
+            </div>
+          </section>
+
+          <section class="panel" id="logResultsPanel">
+            <div class="empty-state">
+              <div class="empty-icon">⌘</div>
+              <h3>Awaiting Log Telemetry</h3>
+              <p>Paste authentication logs, API gateway access logs, or CSV records to normalize events and detect anomaly spikes.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- 7. INCIDENT TIMELINE -->
+      <section class="view" id="timeline">
+        <div class="heading">
+          <div>
+            <label class="eyebrow">CHRONOLOGICAL EVENT RECONSTRUCTION</label>
+            <h1>Incident Timeline</h1>
+            <p>Chronological sequence of verified evidence ingestions, authentication anomalies, and investigator milestones.</p>
+          </div>
+          <button class="primary-btn" id="timelineAddEventBtn">＋ Add Milestone Event</button>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input type="text" id="timelineSearchInput" placeholder="Filter timeline events by title or description…">
+          </div>
+          <select id="timelineCaseFilter">
+            <option value="">Select Investigation Docket</option>
+          </select>
+          <select id="timelineSeverityFilter">
+            <option value="">All Severities</option>
+            <option value="CRITICAL">Critical</option>
+            <option value="HIGH">High</option>
+            <option value="MEDIUM">Medium</option>
+            <option value="INFO">Info</option>
+          </select>
+        </div>
+
+        <section class="panel">
+          <div class="timeline-container" id="timelineEventList">
+            <!-- Rendered by app.js -->
+          </div>
+        </section>
+      </section>
+
+      <!-- 8. EVIDENCE CORRELATION -->
+      <section class="view" id="correlations">
+        <div class="heading">
+          <div>
+            <label class="eyebrow">CROSS-ARTIFACT PIVOTS &amp; GRAPH MAPPING</label>
+            <h1>Evidence Correlation &amp; Pivots</h1>
+            <p>Identify common IP addresses, domains, and hashes connecting disparate evidence artifacts across cases.</p>
+          </div>
+          <button class="primary-btn" id="runCorrelationBtn">↻ Re-compute Correlations</button>
+        </div>
+
+        <!-- MANDATORY DISCLAIMER -->
+        <div class="alert-box warning">
+          <span class="alert-icon">⚠️</span>
+          <div class="alert-text">
+            <strong>MANDATORY FORENSIC DISCLAIMER:</strong> Correlation does not prove causation. A shared IP address, domain, username, or timestamp represents an investigative lead and hypothesis, not definitive proof of common authorship, intent, or system compromise.
+          </div>
+        </div>
+
+        <!-- GRAPH VISUALIZATION & MATCH CARDS -->
+        <div class="grid-2col-graph">
+          <section class="panel graph-panel">
+            <div class="panel-header">
+              <div>
+                <h3>Interactive Correlation Graph</h3>
+                <p>Drag nodes to inspect relationships between evidence files and pivot indicators</p>
+              </div>
+              <button class="link-btn" id="resetGraphBtn">Center View</button>
+            </div>
+            <div class="canvas-container">
+              <canvas id="correlationCanvas" width="700" height="420"></canvas>
+            </div>
+            <div class="graph-legend">
+              <span><i class="legend-dot" style="background:#819EB7"></i> Evidence Artifact</span>
+              <span><i class="legend-dot" style="background:#C97878"></i> Shared IP</span>
+              <span><i class="legend-dot" style="background:#D6A65B"></i> Shared Domain</span>
+              <span><i class="legend-dot" style="background:#6FA78A"></i> Shared Hash</span>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Correlated Pivots</h3>
+                <p>Multi-artifact matches discovered across this case</p>
+              </div>
+              <span class="tag-pill" id="correlationMatchCount">0 Matches</span>
+            </div>
+            <div class="correlation-cards-list" id="correlationMatchesList">
+              <!-- Injected by app.js -->
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- 9. AI INVESTIGATION ASSISTANT -->
+      <section class="view" id="assistant">
+        <div class="heading">
+          <div>
+            <label class="eyebrow">EVIDENCE-GROUNDED FORENSIC ASSISTANT</label>
+            <h1>AI Investigation Assistant</h1>
+            <p>Conversational incident response intelligence strictly grounded in your active case evidence and forensic findings.</p>
+          </div>
+          <span class="tag-pill">EVIDENCE AWARE</span>
+        </div>
+
+        <section class="chat-container">
+          <div class="chat-header">
+            <div class="chat-title">
+              <span class="chat-icon">✳</span>
+              <div>
+                <b>CyberInvestigator Forensics AI</b>
+                <small id="assistantModelInfo">Grounded DFIR Specialist &bull; Cites [EVD-...] IDs</small>
+              </div>
+            </div>
+            <div class="chat-case-selector">
+              <label for="assistantCaseSelect">Active Context:</label>
+              <select id="assistantCaseSelect">
+                <!-- Case options populated by app.js -->
+              </select>
+            </div>
+          </div>
+
+          <div class="chat-body" id="chatMessagesArea">
+            <div class="chat-bubble ai">
+              <div class="bubble-header">
+                <b>CyberInvestigator AI</b>
+                <small>System</small>
+              </div>
+              <div class="bubble-text">
+                <p>Welcome, investigator. I am your evidence-grounded forensic assistant. I analyze preserved artifacts, extract suspicious indicators, explain email lure techniques, and recommend containment steps.</p>
+                <p>Every response I provide will reference verified evidence IDs in brackets (e.g. <code>[EVD-2026-001]</code>) and distinguish verified facts from uncorroborated hypotheses.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-quick-prompts">
+            <button class="quick-prompt-btn" data-prompt="Give me a comprehensive overview of all evidence in this case.">📋 Summarize Evidence</button>
+            <button class="quick-prompt-btn" data-prompt="Analyze the email headers and explain any SPF/DKIM/DMARC or Reply-To anomalies.">✉ Explain Email Lure</button>
+            <button class="quick-prompt-btn" data-prompt="Review the authentication logs for repeated failed logins or brute-force patterns.">⌘ Check Log Anomalies</button>
+            <button class="quick-prompt-btn" data-prompt="What are the recommended containment and evidence preservation next steps?">🛡 Recommended Next Steps</button>
+          </div>
+
+          <form class="chat-form" id="chatInputForm">
+            <input type="text" id="chatTextInput" placeholder="Ask questions grounded in this case's evidence..." autocomplete="off">
+            <button type="submit" class="primary-btn">Send ↑</button>
+          </form>
+          <div class="chat-footer-note">
+            Answers are strictly grounded in active evidence. Correlation does not prove causation.
+          </div>
+        </section>
+      </section>
+
+      <!-- 10. CASE REPORTS -->
+      <section class="view" id="reports">
+        <div class="heading">
+          <div>
+            <label class="eyebrow">INCIDENT DOCUMENTATION &amp; AUDITING</label>
+            <h1>Investigation Reports</h1>
+            <p>Generate formal, signed forensic dossiers with executive summaries, cryptographic hashes, and timeline reconstructions.</p>
+          </div>
+          <button class="primary-btn" id="generateReportBtn">＋ Compile Case Report</button>
+        </div>
+
+        <div class="toolbar">
+          <select id="reportCaseSelect">
+            <option value="">Select Investigation Docket to Report</option>
+          </select>
+          <button class="secondary-btn" id="previewReportBtn">Generate &amp; Preview</button>
+        </div>
+
+        <div class="panel" id="reportPreviewPanel">
+          <div class="empty-state">
+            <div class="empty-icon">▧</div>
+            <h3>No Report Compiled Yet</h3>
+            <p>Select an investigation above and click "Generate &amp; Preview" to produce an executive forensic summary with printable PDF export.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. SETTINGS & DIAGNOSTICS -->
+      <section class="view" id="settings">
+        <div class="heading">
+          <div>
+            <label class="eyebrow">ENVIRONMENT CONFIGURATION</label>
+            <h1>Settings &amp; System Diagnostics</h1>
+            <p>Inspect backend microservices, database connectivity, and hybrid cloud storage adapters.</p>
+          </div>
+        </div>
+
+        <div class="grid-2col">
+          <section class="panel">
+            <h3>Backend API Configuration</h3>
+            <p>Connect your frontend to the Spring Boot REST backend.</p>
+            <label class="form-label" for="apiBaseInput">Spring Boot API Base URL</label>
+            <input type="text" id="apiBaseInput" class="text-input" placeholder="http://localhost:8080/api">
+            <div class="form-row" style="margin-top:12px;">
+              <button class="primary-btn" id="saveApiBtn">Save Connection</button>
+              <button class="secondary-btn" id="testApiBtn">Test Health Probe</button>
+            </div>
+            <div id="apiHealthStatus" class="health-status-box">Not tested</div>
+          </section>
+
+          <section class="panel">
+            <h3>Architecture &amp; Microservices Matrix</h3>
+            <div class="diag-list">
+              <div class="diag-item">
+                <span>Frontend Client</span>
+                <b>HTML5 / CSS3 / Vanilla JS</b>
+              </div>
+              <div class="diag-item">
+                <span>Backend Core</span>
+                <b>Java 27 / Spring Boot 3.4 / Security</b>
+              </div>
+              <div class="diag-item">
+                <span>Analysis Engine</span>
+                <b>Python 3.14.3 / FastAPI / Pydantic</b>
+              </div>
+              <div class="diag-item">
+                <span>Database Engine</span>
+                <b>PostgreSQL / Neon (H2 Dev Fallback)</b>
+              </div>
+              <div class="diag-item">
+                <span>Cryptographic Hash</span>
+                <b>SHA-256 (Web Crypto &amp; JVM Native)</b>
+              </div>
+              <div class="diag-item">
+                <span>Evidence Storage</span>
+                <b>Local Filesystem / Cloudflare R2</b>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-left">
+        <b>CYBERINVESTIGATOR AI</b> &bull; DIGITAL FORENSICS PLATFORM
+      </div>
+      <div class="footer-right">
+        <span>Evidence first. Conclusions second.</span>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<!-- MODAL: NEW INVESTIGATION -->
+<div class="modal-backdrop" id="newCaseModal">
+  <div class="modal-dialog">
+    <div class="modal-head">
+      <div>
+        <label class="eyebrow">NEW INCIDENT DOCKET</label>
+        <h2>Create Investigation</h2>
+      </div>
+      <button class="modal-close" data-close="newCaseModal">&times;</button>
+    </div>
+    <form id="newCaseForm">
+      <label class="form-label">Investigation Title *
+        <input type="text" name="title" required placeholder="e.g., Executive Spear-Phishing Campaign" maxlength="150">
+      </label>
+      <label class="form-label">Scope &amp; Description
+        <textarea name="description" rows="3" placeholder="Authorized forensic examination scope, affected endpoints, and preliminary observations..."></textarea>
+      </label>
+      <div class="form-grid">
+        <label class="form-label">Incident Category
+          <select name="category">
+            <option value="Phishing">Phishing &amp; Social Engineering</option>
+            <option value="Account activity">Account Compromise / Brute Force</option>
+            <option value="Digital forensics">Digital Forensics / Artifact Audit</option>
+            <option value="Web security">Web Security / Reconnaissance</option>
+            <option value="Other">Other / Specialized</option>
+          </select>
+        </label>
+        <label class="form-label">Priority Level
+          <select name="priority">
+            <option value="Critical">Critical (P1)</option>
+            <option value="High" selected>High (P2)</option>
+            <option value="Medium">Medium (P3)</option>
+            <option value="Low">Low (P4)</option>
+          </select>
+        </label>
+      </div>
+      <label class="form-label">Assigned Lead Investigator
+        <input type="text" name="investigator" value="Specialist Vance" placeholder="Investigator Name">
+      </label>
+      <div class="modal-foot">
+        <button type="button" class="secondary-btn" data-close="newCaseModal">Cancel</button>
+        <button type="submit" class="primary-btn">Create Investigation Docket</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: ADD TIMELINE EVENT -->
+<div class="modal-backdrop" id="addTimelineModal">
+  <div class="modal-dialog">
+    <div class="modal-head">
+      <div>
+        <label class="eyebrow">CHRONOLOGY MILESTONE</label>
+        <h2>Record Timeline Event</h2>
+      </div>
+      <button class="modal-close" data-close="addTimelineModal">&times;</button>
+    </div>
+    <form id="addTimelineForm">
+      <label class="form-label">Associated Case *
+        <select name="caseId" id="timelineModalCaseSelect" required></select>
+      </label>
+      <label class="form-label">Event Timestamp *
+        <input type="text" name="timestamp" id="timelineModalTimestamp" required placeholder="2026-11-03 12:45:00 UTC">
+      </label>
+      <label class="form-label">Milestone Title *
+        <input type="text" name="title" required placeholder="e.g., Attacker SSH Brute-Force Initiated">
+      </label>
+      <label class="form-label">Event Severity
+        <select name="severity">
+          <option value="CRITICAL">Critical</option>
+          <option value="HIGH">High</option>
+          <option value="MEDIUM" selected>Medium</option>
+          <option value="INFO">Info</option>
+        </select>
+      </label>
+      <label class="form-label">Observation Details
+        <textarea name="description" rows="3" placeholder="Technical details, corroborating host logs, or extracted indicators..."></textarea>
+      </label>
+      <div class="modal-foot">
+        <button type="button" class="secondary-btn" data-close="addTimelineModal">Cancel</button>
+        <button type="submit" class="primary-btn">Save Milestone</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- HIDDEN FILE INPUT FOR VAULT UPLOAD -->
+<input type="file" id="hiddenFileInput" hidden multiple accept=".eml,.csv,.json,.log,.txt,.pdf">
+
+<!-- TOAST NOTIFICATION CONTAINER -->
+<div id="toastNotification" class="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
