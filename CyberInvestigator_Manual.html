@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberInvestigator AI — Master Architecture & User Manual</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8faf9;
+      --card: #ffffff;
+      --border: #d5ded9;
+      --text: #1a1e21;
+      --text-muted: #56615b;
+      --accent: #2e6047;
+      --accent-light: #eaf3ee;
+      --code-bg: #23282c;
+      --code-text: #e8ece9;
+      --danger: #b03a3a;
+      --warning: #a67215;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* Print action bar */
+    .action-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 16px 24px;
+      border-radius: 8px;
+      margin-bottom: 30px;
+    }
+    .btn {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+    }
+    .btn:hover { background: #234b37; }
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: var(--surface); }
+
+    /* Headers */
+    h1 { font-size: 30px; color: #111315; margin-bottom: 8px; font-weight: 800; }
+    .subtitle { font-size: 15px; color: var(--text-muted); margin-bottom: 24px; }
+    h2 {
+      font-size: 20px;
+      color: var(--accent);
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 6px;
+      margin-top: 36px;
+      margin-bottom: 16px;
+    }
+    h3 { font-size: 16px; color: #1c2023; margin-top: 20px; margin-bottom: 8px; }
+
+    p { margin-bottom: 12px; font-size: 14px; }
+    ul, ol { margin-left: 24px; margin-bottom: 16px; font-size: 14px; }
+    li { margin-bottom: 6px; }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px;
+      font-size: 13px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #171a1d;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    tr:nth-child(even) { background: var(--surface); }
+
+    /* Code blocks */
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 14px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    code {
+      font-family: "Courier New", Courier, monospace;
+      background: #edf1ef;
+      color: #244133;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    pre code { background: none; color: inherit; padding: 0; }
+
+    /* Callout boxes */
+    .callout {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      padding: 14px 18px;
+      border-radius: 0 6px 6px 0;
+      margin: 18px 0;
+      font-size: 13.5px;
+    }
+    .callout-warning {
+      background: #fff8eb;
+      border-left-color: var(--warning);
+    }
+    .callout-danger {
+      background: #fdf0f0;
+      border-left-color: var(--danger);
+    }
+
+    /* Print styles */
+    @media print {
+      body { padding: 0; font-size: 11pt; }
+      .action-bar { display: none !important; }
+      h2 { page-break-after: avoid; }
+      pre, table, .callout { page-break-inside: avoid; }
+      .page-break { page-break-before: always; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="action-bar">
+    <div>
+      <strong>CyberInvestigator AI Master Documentation</strong>
+      <div style="font-size:12px;color:var(--text-muted);">PDF Companion & Printable Operator Guide</div>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <a href="CyberInvestigator_AI_Master_Manual.pdf" download class="btn">📥 Download PDF File</a>
+      <button onclick="window.print()" class="btn btn-secondary">🖨️ Print / Save to PDF</button>
+    </div>
+  </div>
+
+  <h1>CyberInvestigator AI</h1>
+  <div class="subtitle">Complete Technical Architecture, Tag-by-Tag Source Code Guide & Forensic User Manual</div>
+
+  <div class="callout">
+    <strong>Executive Overview:</strong> CyberInvestigator AI is an enterprise digital forensics and incident response (DFIR) platform engineered to ingest digital evidence, parse multi-format authentication logs, deconstruct RFC 822 emails, compute mathematical Shannon entropy over URLs, correlate multi-source indicators with mandatory non-causation safeguards, and assist investigators via an evidence-grounded AI copilot.
+  </div>
+
+  <!-- SECTION 1: GLOSSARY -->
+  <h2>1. Exhaustive Cybersecurity, Forensics & AI Terms Glossary</h2>
+  <p>Below is the complete reference dictionary explaining every term, standard, algorithm, and acronym used throughout the system:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:25%;">Term / Acronym</th>
+        <th>Forensic Definition & Technical Meaning</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>DFIR</strong></td>
+        <td><strong>Digital Forensics & Incident Response:</strong> The security discipline focused on identifying, containing, investigating, and documenting cyber intrusions and digital evidence.</td>
+      </tr>
+      <tr>
+        <td><strong>Chain of Custody</strong></td>
+        <td>The legally defensible, unbroken chronological record tracking who seized, processed, analyzed, and stored digital evidence to prove in court that artifacts were never tampered with.</td>
+      </tr>
+      <tr>
+        <td><strong>SHA-256</strong></td>
+        <td><strong>Secure Hash Algorithm 256-bit:</strong> A cryptographic hash producing a fixed 64-character hexadecimal digest. In CyberInvestigator AI, it is computed in the browser via Web Crypto before upload, and verified on the server upon arrival.</td>
+      </tr>
+      <tr>
+        <td><strong>Non-Causation Rule</strong></td>
+        <td>A fundamental forensic rule: <em>"Correlation indicates an observable relationship between indicators across distinct artifacts; it does not by itself prove common authorship, shared infrastructure, or attacker causality."</em></td>
+      </tr>
+      <tr>
+        <td><strong>IoC (Indicator of Compromise)</strong></td>
+        <td>A forensic artifact or observable piece of data (e.g. malicious IP, suspicious domain name, or file hash) that suggests a host or network has been breached.</td>
+      </tr>
+      <tr>
+        <td><strong>RFC 822 / 5322</strong></td>
+        <td>The core Internet standards defining electronic mail syntax, including required headers (From, To, Date, Message-ID) and boundary delimiters for body parts.</td>
+      </tr>
+      <tr>
+        <td><strong>EML File</strong></td>
+        <td>Standard raw email file preserving the complete original transmission stream: envelope headers, Received hops, MIME boundaries, inline images, and attachments.</td>
+      </tr>
+      <tr>
+        <td><strong>SPF</strong></td>
+        <td><strong>Sender Policy Framework:</strong> An email authentication method that checks whether the transmitting mail server's IP address is authorized in the sender domain's DNS TXT record.</td>
+      </tr>
+      <tr>
+        <td><strong>DKIM</strong></td>
+        <td><strong>DomainKeys Identified Mail:</strong> A cryptographic email signature attached to message headers, verified against the sender's public key published in DNS.</td>
+      </tr>
+      <tr>
+        <td><strong>DMARC</strong></td>
+        <td><strong>Domain-based Message Authentication, Reporting & Conformance:</strong> An overarching policy using SPF and DKIM to prevent domain spoofing and instruct receivers on how to treat failed emails (none, quarantine, reject).</td>
+      </tr>
+      <tr>
+        <td><strong>Reply-To Mismatch</strong></td>
+        <td>A high-risk phishing indicator where the visible <code>From:</code> display header claims to be a trusted brand or executive, but the <code>Reply-To:</code> header directs responses to an attacker's external inbox.</td>
+      </tr>
+      <tr>
+        <td><strong>Shannon Entropy</strong></td>
+        <td>A mathematical formula measuring string randomness: <code>H(X) = -Σ P(x) log2(P(x))</code>. High entropy in domains indicates automated domain generation algorithms (DGAs) or encrypted payload strings.</td>
+      </tr>
+      <tr>
+        <td><strong>IP Literal</strong></td>
+        <td>A URL that uses a raw numeric IPv4 or IPv6 address instead of a domain name (e.g. <code>http://192.168.1.100/login</code>), commonly employed in phishing kits to bypass domain reputation engines.</td>
+      </tr>
+      <tr>
+        <td><strong>Homoglyph / Punycode</strong></td>
+        <td>Visual brand spoofing where Cyrillic or other non-Latin characters resembling Latin letters are encoded via Punycode (<code>xn--...</code>) to deceive human victims.</td>
+      </tr>
+      <tr>
+        <td><strong>Brute-Force Burst</strong></td>
+        <td>A sudden concentration of failed authentication attempts against accounts within a narrow sliding time window, detected via sliding-window event density analysis.</td>
+      </tr>
+      <tr>
+        <td><strong>SQL Injection (SQLi)</strong></td>
+        <td>A database attack where input fields contain SQL syntax (<code>UNION SELECT</code>, <code>' OR '1'='1</code>) attempting to alter backend query execution.</td>
+      </tr>
+      <tr>
+        <td><strong>Path Traversal</strong></td>
+        <td>An attack attempting to access restricted file paths on the host system using directory climbing sequences like <code>../</code> or <code>..\</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Evidence Grounding</strong></td>
+        <td>An AI prompt engineering technique that strictly restricts the language model's reasoning to verified case artifacts, requiring it to cite specific <code>[EVD-...]</code> IDs.</td>
+      </tr>
+      <tr>
+        <td><strong>CORS</strong></td>
+        <td><strong>Cross-Origin Resource Sharing:</strong> A browser security feature allowing or denying web applications running at one origin to make HTTP requests to a different backend origin.</td>
+      </tr>
+      <tr>
+        <td><strong>Flyway</strong></td>
+        <td>An open-source database migration tool that executes versioned SQL scripts (<code>V1__init_schema.sql</code>, <code>V2__seed_data.sql</code>) to maintain schema consistency across environments.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 2: FRONTEND CODE & TAG-BY-TAG -->
+  <div class="page-break"></div>
+  <h2>2. Frontend Architecture: Tag-by-Tag, CSS & Vanilla JS Deep Dive</h2>
+  <p>The user interface is built exclusively using <strong>HTML5, CSS3, and Vanilla JavaScript (ES2022+)</strong>. No frameworks (React, Angular, Vue, or Tailwind) are used, ensuring zero third-party supply chain risks and native performance.</p>
+
+  <h3>2.1 HTML5 Tag-by-Tag Architectural Breakdown</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:25%;">HTML Tag / Element</th>
+        <th>Architectural Role in index.html</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>&lt;!DOCTYPE html&gt;</code></td>
+        <td>Informs the web browser to render the page in standard modern HTML5 mode rather than legacy Quirks Mode, ensuring CSS box-sizing and layouts behave consistently.</td>
+      </tr>
+      <tr>
+        <td><code>&lt;html lang="en"&gt;</code></td>
+        <td>Declares the primary language of the document for accessibility screen readers and translation tools.</td>
+      </tr>
+      <tr>
+        <td><code>&lt;meta charset="UTF-8"&gt;</code></td>
+        <td>Ensures accurate multi-byte character representation, crucial for rendering forensic punycode, Unicode strings, and international domains without distortion.</td>
+      </tr>
+      <tr>
+        <td><code>&lt;meta name="viewport"&gt;</code></td>
+        <td>Sets <code>width=device-width, initial-scale=1.0</code>, enabling fluid responsive layouts on mobile phones, incident response tablets, and forensic workstations.</td>
+      </tr>
+      <tr>
+        <td><code>&lt;body&gt;</code></td>
+        <td>The master visible document container. Serves as the scope for CSS theme variables (<code>--bg-main</code>, <code>--text-primary</code>) and holds the two primary grid structures: <code>&lt;nav class="sidebar"&gt;</code> and <code>&lt;main class="content-area"&gt;</code>.</td>
+      </tr>
+      <tr>
+        <td><code>&lt;nav class="sidebar"&gt;</code></td>
+        <td>Semantic navigation landmark. Holds application branding, navigation triggers (<code>data-view="dashboard"</code>), and backend health status badges.</td>
+      </tr>
+      <tr>
+        <td><code>&lt;main class="content-area"&gt;</code></td>
+        <td>Semantic primary content landmark. Houses the currently active forensic view panel and allows accessibility tools to jump directly to data.</td>
+      </tr>
+      <tr>
+        <td><code>&lt;section class="view-panel"&gt;</code></td>
+        <td>Modular container for each functional view (Overview, Cases, Evidence, Email, URL, Logs, Timeline, Correlation, AI Assistant, Reports). Switched dynamically via <code>display: none</code> / <code>display: block</code>.</td>
+      </tr>
+      <tr>
+        <td><code>&lt;svg id="activityChart"&gt;</code></td>
+        <td>Scalable Vector Graphics container. Hardware-accelerated vector canvas where <code>drawActivityChart()</code> renders smooth Bezier activity curves without chart library bloat.</td>
+      </tr>
+      <tr>
+        <td><code>&lt;canvas id="correlationCanvas"&gt;</code></td>
+        <td>HTML5 raster surface used for force-directed indicator relationship graph rendering, drag physics, and node link calculations.</td>
+      </tr>
+      <tr>
+        <td><code>&lt;input type="file"&gt;</code></td>
+        <td>Native file picker hooked to the Evidence Vault drag-and-drop zone, handling binary transfers of forensic files.</td>
+      </tr>
+      <tr>
+        <td><code>&lt;iframe id="reportIframe"&gt;</code></td>
+        <td>Sandboxed preview container dynamically generated during report creation. Isolates print styles from screen styles during <code>window.print()</code> operations.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>2.2 CSS3 Dark Semantic-Gray Design Tokens</h3>
+  <p>To eliminate eye strain during extensive forensic audits, CyberInvestigator AI uses a strict dark semantic-gray color palette:</p>
+  <pre><code>:root {
+  --bg-main: #111315;         /* Canvas background */
+  --bg-sidebar: #171A1D;      /* Navigation panel background */
+  --bg-card: #1C2023;         /* Card & modal surface */
+  --bg-surface: #23282C;      /* Secondary surface & table header */
+  --border: #30373B;          /* Structural grid border */
+  --text-primary: #E8ECE9;    /* Primary typography */
+  --text-secondary: #A0AAA4;  /* Metadata & secondary typography */
+  --text-muted: #727D77;      /* Disabled & timestamp typography */
+  --accent-primary: #91A99A;  /* Primary forensic sage action accent */
+  --accent-hover: #A7BDAE;    /* Accent interaction state */
+  --status-success: #6FA78A;  /* Integrity verified / Clean verdicts */
+  --status-warning: #D6A65B;  /* Suspicious entropy / Header alerts */
+  --status-danger: #C97878;   /* Confirmed threats / Brute-force spikes */
+  --status-info: #819EB7;     /* Telemetry indicators / Node edges */
+}</code></pre>
+
+  <h3>2.3 Vanilla JavaScript Architecture (app.js)</h3>
+  <ul>
+    <li><strong>Client-Side Web Crypto Hashing:</strong> Uses <code>window.crypto.subtle.digest('SHA-256', buffer)</code> to calculate the cryptographic hash of files in the browser before transmission.</li>
+    <li><strong>HTML Sanitization (<code>esc</code>):</strong> Sanitizes untrusted strings using regular expressions to prevent stored XSS attacks when displaying raw log lines or email subjects.</li>
+    <li><strong>Offline Fallback Engines:</strong> Features client-side implementations of the Shannon entropy calculator, log pattern scanner, and correlation graph so the application functions seamlessly even when the backend is offline.</li>
+    <li><strong>Canvas Force Simulation:</strong> Computes physics vectors for correlation nodes, providing smooth dragging and visual relationship lines.</li>
+  </ul>
+
+  <!-- SECTION 3: JAVA BACKEND -->
+  <div class="page-break"></div>
+  <h2>3. Java Backend Architecture: Spring Boot 3.4 Deep Dive</h2>
+  <p>The backend service runs on <strong>Java JDK 27</strong> with <strong>Spring Boot 3.4.3</strong>, compiled targeting Java 21 bytecode (<code>--release 21</code>) to ensure compatibility with Spring Framework 6.2's ASM ClassReader.</p>
+
+  <h3>3.1 Spring Security & Filter Chain</h3>
+  <ul>
+    <li><strong>Stateless Architecture:</strong> <code>SessionCreationPolicy.STATELESS</code> ensures no session tokens or HTTP cookies are stored on the server, eliminating session fixation vulnerabilities.</li>
+    <li><strong>CORS Policy:</strong> Configured via <code>CorsConfigurationSource</code> with wildcard origin matching and allowed HTTP methods (<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code>), permitting both local file interfaces and cloud origins.</li>
+    <li><strong>Defensive Headers:</strong> Enforces <code>X-Frame-Options: DENY</code> to prevent clickjacking and <code>X-Content-Type-Options: nosniff</code> to prevent MIME-sniffing exploits.</li>
+  </ul>
+
+  <h3>3.2 Pluggable Storage Layer (Local Vault vs Cloudflare R2)</h3>
+  <ul>
+    <li><strong><code>LocalStorageService</code>:</strong> Writes uploaded evidence files to the private local directory <code>./evidence-vault/</code> using generated UUID filenames to prevent path traversal vulnerabilities.</li>
+    <li><strong><code>CloudflareR2StorageService</code>:</strong> Integrates with Cloudflare R2's S3-compatible endpoints via the AWS S3 SDK for Java (v2) for zero-egress-fee cloud storage in production.</li>
+    <li><strong>Hardware Re-Hashing:</strong> The <code>/api/evidence/{id}/verify</code> endpoint streams stored bytes through <code>MessageDigest.getInstance("SHA-256")</code> to verify that stored data has not been modified.</li>
+  </ul>
+
+  <h3>3.3 Microservice Request Factory</h3>
+  <p>The <code>AnalysisProxyService</code> connects the Java backend to the Python FastAPI engine using Spring's <code>RestClient</code>. It explicitly uses <code>SimpleClientHttpRequestFactory</code> instead of the JDK client to avoid Windows sandbox loopback selector pipe restrictions.</p>
+
+  <!-- SECTION 4: PYTHON ANALYSIS ENGINE -->
+  <div class="page-break"></div>
+  <h2>4. Python Analysis Engine: FastAPI, Parsers & Heuristics</h2>
+  <p>The analytical engine runs on <strong>Python 3.14.3</strong> with <strong>FastAPI</strong> and <strong>Pydantic v2</strong>, executing specialized forensic modules:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:25%;">Module</th>
+        <th>Forensic Algorithms & Rules</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>email_analysis.py</strong></td>
+        <td>Parses raw RFC 822 email headers; inspects SPF/DKIM/DMARC verdicts; detects From vs Reply-To spoofing; extracts all embedded hyperlinks and tracking beacons; generates a composite threat score (0–100).</td>
+      </tr>
+      <tr>
+        <td><strong>url_analysis.py</strong></td>
+        <td>Safely deconstructs URLs without issuing network requests; computes Shannon entropy over domains; flags raw IP literals; warns of embedded credentials; detects Punycode and homoglyph attacks.</td>
+      </tr>
+      <tr>
+        <td><strong>log_analysis.py</strong></td>
+        <td>Ingests CSV, JSON, and Syslog formats; normalizes timestamps into UTC ISO-8601; analyzes sliding-window failure rates for brute-force attacks; scans for SQL injection and path traversal patterns.</td>
+      </tr>
+      <tr>
+        <td><strong>correlation.py</strong></td>
+        <td>Detects shared external IPs, common domains, and matching file hashes across independent evidence files; injects the mandatory forensic non-causation disclaimer.</td>
+      </tr>
+      <tr>
+        <td><strong>assistant.py</strong></td>
+        <td>Injects the active case context into an AI prompt; strictly enforces evidence grounding with <code>[EVD-...]</code> citations; provides an offline deterministic rule engine fallback.</td>
+      </tr>
+      <tr>
+        <td><strong>reports.py</strong></td>
+        <td>Compiles structured investigation dossiers formatted in both Markdown and printable HTML.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 5: AUTOMATED TESTS -->
+  <div class="page-break"></div>
+  <h2>5. Automated Test Suites & Test-by-Test Explanation</h2>
+  <p>Automated tests verify all forensic logic. Below is a breakdown of the 6 Pytest test cases in <code>analysis-engine/tests/test_analysis_engine.py</code>:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:30%;">Test Function</th>
+        <th>What It Tests & Verification Logic</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>test_email_analysis_phishing_detection</code></td>
+        <td>Passes a mock phishing email with an SPF failure, Reply-To mismatch, and embedded IP URL. Asserts threat score &gt;= 75, checks spoofing indicators, and verifies the IP URL is extracted.</td>
+      </tr>
+      <tr>
+        <td><code>test_url_analysis_features</code></td>
+        <td>Evaluates both a clean URL and an algorithmic DGA domain (<code>http://x99a-z1q8-m72b-phish.xyz</code>). Asserts Shannon entropy &gt; 3.5 bits/symbol and confirms IP literal detection.</td>
+      </tr>
+      <tr>
+        <td><code>test_log_analysis_brute_force_detection</code></td>
+        <td>Feeds a CSV authentication log with 5 consecutive failed logins from <code>198.51.100.42</code> within 2 minutes. Asserts that a <code>brute_force</code> anomaly is generated with <code>HIGH</code> severity.</td>
+      </tr>
+      <tr>
+        <td><code>test_correlation_engine</code></td>
+        <td>Provides two evidence files sharing an identical IP address (<code>203.0.113.50</code>). Asserts correlation node creation and verifies the non-causation disclaimer is present.</td>
+      </tr>
+      <tr>
+        <td><code>test_ai_assistant_grounding</code></td>
+        <td>Supplies case context with evidence <code>EVD-2026-001</code> and requests analysis. Asserts the response explicitly contains the <code>[EVD-2026-001]</code> citation token.</td>
+      </tr>
+      <tr>
+        <td><code>test_report_generation</code></td>
+        <td>Compiles a complete investigation report. Asserts the output contains executive summary headers, metadata tables, and the legal disclaimer.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 6: USER MANUAL -->
+  <div class="page-break"></div>
+  <h2>6. Step-by-Step Operator User Manual (All 10 Modules)</h2>
+
+  <h3>Module A: Overview Dashboard</h3>
+  <ol>
+    <li>Click <strong>Overview</strong> in the sidebar.</li>
+    <li>Inspect the top KPI cards: Total Investigations, Active Cases, Critical Findings, and Evidence Collected.</li>
+    <li>Review the SVG Activity Graph showing 7-day intake trends.</li>
+    <li>Click any case row in Recent Investigations to open its dossier.</li>
+  </ol>
+
+  <h3>Module B: Case Management</h3>
+  <ol>
+    <li>Navigate to <strong>Cases</strong> and click <strong>+ New Investigation</strong>.</li>
+    <li>Enter Case Title, Priority (LOW, MEDIUM, HIGH, CRITICAL), Category, and Assigned Lead Investigator.</li>
+    <li>Click <strong>Create Case</strong>. The case is committed to the database and appears in the case grid.</li>
+  </ol>
+
+  <h3>Module C: Evidence Vault</h3>
+  <ol>
+    <li>Select the target case from the top Active Context dropdown.</li>
+    <li>Drag and drop any <code>.eml</code>, <code>.csv</code>, <code>.json</code>, or log file into the vault zone.</li>
+    <li>The browser computes the SHA-256 hash in real time before upload.</li>
+    <li>Click <strong>Verify Hash</strong> to confirm that stored bytes match the custodial digest.</li>
+  </ol>
+
+  <h3>Module D: Email Forensics</h3>
+  <ol>
+    <li>Navigate to <strong>Email Forensics</strong>. Click <strong>Load Sample Phishing Email</strong> or paste raw EML content.</li>
+    <li>Click <strong>Analyze Email</strong> to view the composite Threat Score (0–100).</li>
+    <li>Review SPF/DKIM/DMARC verdicts, Reply-To mismatch alerts, and extracted URLs.</li>
+  </ol>
+
+  <h3>Module E: URL Threat Intelligence</h3>
+  <ol>
+    <li>Navigate to <strong>URL Threat Intel</strong> and enter a suspicious link.</li>
+    <li>Click <strong>Inspect URL</strong>. The engine deconstructs scheme, host, path, and query strings.</li>
+    <li>Review the Shannon Entropy score and alerts for IP literals and high-risk TLDs.</li>
+  </ol>
+
+  <h3>Module F: Log Analysis</h3>
+  <ol>
+    <li>Navigate to <strong>Log Analysis</strong> and click <strong>Load Sample Auth Logs</strong>.</li>
+    <li>Click <strong>Analyze Logs</strong> to normalize timestamps into UTC ISO-8601.</li>
+    <li>Review brute-force alerts, SQL injection patterns, and path traversal signatures.</li>
+  </ol>
+
+  <h3>Module G: Incident Timeline</h3>
+  <ol>
+    <li>Navigate to <strong>Timeline</strong> to view all forensic events in chronological order.</li>
+    <li>Filter events by severity badge (CRITICAL, HIGH, MEDIUM, LOW, INFO).</li>
+    <li>Every event links back to its source evidence ID (e.g. <code>[EVD-2026-001]</code>).</li>
+  </ol>
+
+  <h3>Module H: Evidence Correlation</h3>
+  <ol>
+    <li>Navigate to <strong>Correlation</strong> and click <strong>Run Correlation Engine</strong>.</li>
+    <li>Explore the interactive Canvas graph by clicking and dragging indicator nodes.</li>
+    <li>Note the non-causation banner explaining that correlation does not prove causation.</li>
+  </ol>
+
+  <h3>Module I: AI Investigation Assistant</h3>
+  <ol>
+    <li>Open the <strong>AI Assistant</strong> chat view and select your active investigation.</li>
+    <li>Ask forensic questions: <em>"What indicators were discovered in [EVD-2026-001]?"</em></li>
+    <li>The assistant answers strictly using verified findings and cites exact evidence IDs.</li>
+  </ol>
+
+  <h3>Module J: Reports & PDF Export</h3>
+  <ol>
+    <li>Navigate to <strong>Reports</strong> and click <strong>Generate Investigation Dossier</strong>.</li>
+    <li>Review the executive summary, evidence inventory, findings, and timeline.</li>
+    <li>Click <strong>Print / Export PDF</strong> (or press <code>Ctrl + P</code>) to save a clean PDF report.</li>
+  </ol>
+
+  <div class="callout callout-warning">
+    <strong>FORENSIC NOTICE:</strong> Correlation indicates an observable relationship between indicators across distinct artifacts; it does not by itself prove common authorship, shared infrastructure, or attacker causality.
+  </div>
+
+</div>
+
+</body>
+</html>
